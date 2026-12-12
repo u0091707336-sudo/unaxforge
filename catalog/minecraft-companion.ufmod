@@ -1,0 +1,35 @@
+{
+ "id": "minecraft-companion",
+ "name": "Compañero de Minecraft",
+ "author": "UnaxForge",
+ "description": "Si tienes Minecraft, muestra mods recomendados de CurseForge y un botón para abrir CurseForge.",
+ "panels": [
+  {
+   "title": "Mods recomendados para Minecraft",
+   "whenGame": "minecraft",
+   "app": "curseforge",
+   "links": [
+    {
+     "label": "Just Enough Items (JEI)",
+     "description": "Consulta recetas dentro del juego",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/jei"
+    },
+    {
+     "label": "Xaero's Minimap",
+     "description": "Minimapa en pantalla",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/xaeros-minimap"
+    },
+    {
+     "label": "JourneyMap",
+     "description": "Mapa del mundo",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/journeymap"
+    },
+    {
+     "label": "AppleSkin",
+     "description": "Información de hambre y comida",
+     "url": "https://www.curseforge.com/minecraft/mc-mods/appleskin"
+    }
+   ]
+  }
+ ]
+}

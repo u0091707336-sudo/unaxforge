@@ -19,7 +19,7 @@ $env:GOARCH = 'amd64'
 go build -trimpath -ldflags "-H windowsgui -X main.version=1.4 -X main.updateRepo=u0091707336-sudo/unaxforge" -o UnaxForge.exe .
 ```
 
-Al enviar una etiqueta de versión, por ejemplo `v1.4`, a GitHub, una acción compila y publica automáticamente la versión para Windows. El actualizador busca `UnaxForge.exe` en la última publicación del repositorio.
+Al crear y enviar una rama `release/v1.4` a GitHub, una acción compila y publica automáticamente la versión para Windows. El actualizador busca `UnaxForge.exe` en la última publicación del repositorio.
 
 ## Desarrollo
 
@@ -28,3 +28,4 @@ go test ./...
 ```
 
 En otros sistemas, la compilación usa juegos de muestra para facilitar el desarrollo. La instalación y la sustitución de versiones solo funcionan en Windows.
+

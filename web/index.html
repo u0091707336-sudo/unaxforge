@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>UnaxForge</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="icon.png">
+<style>
+:root{--bg:#05060d;--radius:12px;--cyan:#22d3ee;--violet:#a02cff;--blue:#1ea7ff;--panel:#0d1020;--line:#1d2238;--mute:#8b93b0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:#eef0fa;font-family:"Segoe UI",system-ui,sans-serif;display:flex;height:100vh;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+aside{width:230px;flex:none;background:color-mix(in srgb,var(--panel) 55%,var(--bg));border-right:1px solid color-mix(in srgb,var(--violet) 45%,transparent);display:flex;flex-direction:column;padding:16px 12px;gap:8px}
+aside img{width:100%;mix-blend-mode:screen;margin-bottom:18px}
+nav button{display:flex;align-items:center;gap:16px;width:100%;padding:16px 20px;border-radius:var(--radius);border:1px solid transparent;margin-bottom:8px;color:var(--mute);font-weight:600}
+nav button.on{border-color:var(--cyan);color:#fff;background:color-mix(in srgb,var(--cyan) 12%,var(--bg));box-shadow:0 0 18px color-mix(in srgb,var(--cyan) 33%,transparent),inset 0 0 18px color-mix(in srgb,var(--cyan) 13%,transparent)}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;background-size:cover;background-position:center;overflow-y:auto;padding:20px 26px 30px}
+#search{width:100%;max-width:700px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px;color:#fff;font:inherit;margin-bottom:18px}
+.hero{position:relative;border-radius:var(--radius);border:1px solid var(--line);padding:34px 36px;min-height:270px;background:linear-gradient(90deg,var(--bg) 30%,transparent 62%),var(--hero,url(hero.jpg)) right center/auto 100% no-repeat,var(--bg)}
+.hero h1{font-size:clamp(38px,5vw,60px);font-style:italic;font-weight:900;line-height:1.1}
+.grad{background:linear-gradient(90deg,var(--violet),var(--blue));-webkit-background-clip:text;color:transparent;padding-right:.1em}
+.hero h2{font-weight:500;font-size:20px}
+.pill{display:inline-block;margin-top:24px;padding:11px 28px;border-radius:30px;border:1px solid var(--cyan);background:#0a1228cc;font-weight:600;box-shadow:0 0 16px #7a2cff66}
+.head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;gap:10px;flex-wrap:wrap}
+.head h3{font-size:19px}.head button{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{position:relative;aspect-ratio:2/2.7;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;transition:.15s}
+.card:hover{border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 0 18px color-mix(in srgb,var(--cyan) 33%,transparent)}
+.card .letter{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:900;font-style:italic;color:#ffffffcc}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .name{position:relative;padding:26px 10px 9px;background:linear-gradient(transparent,#000d 45%);font-weight:600;font-size:14px}
+.card small{display:block;color:var(--mute);font-weight:400}
+.tools{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0}
+.card:hover .tools,.card:focus-within .tools{opacity:1}
+.tools button,.star{background:#000b;border-radius:8px;width:30px;height:30px}
+.star{position:absolute;top:6px;left:6px;color:#ffd23f;display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px}
+.stat b{display:block;font-size:24px}.stat span{color:var(--mute);font-size:14px}
+.empty{color:var(--mute);padding:30px 0}
+.soon{text-align:center;padding:100px 20px}.soon p{color:var(--mute);margin-top:10px}
+#toast{position:fixed;bottom:22px;right:22px;background:#10152b;border:1px solid var(--cyan);border-radius:10px;padding:13px 20px;display:none}
+@media(max-width:700px){aside{width:84px}nav span{display:none}main{padding:14px}}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button,.btn{border:1px solid var(--line);border-radius:var(--radius);padding:9px 18px;background:var(--panel)}
+.tabs button.on,.btn.main{border-color:var(--cyan);box-shadow:0 0 14px color-mix(in srgb,var(--cyan) 33%,transparent)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}
+.box p,.box small,.note{color:var(--mute);font-size:14px}.box p{flex:1}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:100%;height:8px;border-radius:4px}
+button.box:hover{border-color:var(--cyan)}
+form{display:grid;gap:14px;max-width:520px}
+form label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+form input[type=text]{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:inherit;font:inherit;width:260px}
+form input[type=file]{max-width:260px}
+textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:inherit;font:inherit}
+dialog{margin:auto;background:var(--panel);color:inherit;border:1px solid var(--cyan);border-radius:var(--radius);padding:26px;max-width:420px}
+dialog::backdrop{background:#000b}dialog h3{margin-bottom:10px}dialog .row{margin-top:18px;justify-content:flex-end}
+</style></head><body>
+<aside>
+ <img src="logo.png" alt="UnaxForge">
+ <nav>
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span data-t="home"></span></button>
+  <button data-v="library"><svg viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 015 5l-1 5c-1 2-3 1-5-2H8c-2 3-4 4-5 2l-1-5a5 5 0 015-5zM7 10v4M5 12h4M16 11h.01M18 13h.01"/></svg><span data-t="library"></span></button>
+  <button data-v="ai"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-t="ai"></span></button>
+  <button data-v="shop"><svg viewBox="0 0 24 24"><path d="M3 4h2l2 12h11l2-8H6M9 20h.01M17 20h.01"/></svg><span data-t="shop"></span></button>
+ </nav>
+ <small id="version" style="margin-top:auto;color:var(--mute);text-align:center"></small>
+</aside>
+<main>
+ <input id="search" type="search" autocomplete="off">
+ <div id="view"></div>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const T={es:{home:'Inicio',library:'Biblioteca',ai:'IA',shop:'Tienda',search:'Busca tus juegos...',welcome:'Bienvenido a',sub:'Todos tus juegos. Un solo lugar.',explore:'▶ Ver mis juegos',recent:'★ Tus juegos',more:'Ver todos →',add:'+ Añadir juego',scan:'↻ Volver a buscar',count:'Juegos detectados',free:'Espacio libre',favs:'Favoritos',empty:'No hay juegos que mostrar. Usa "+ Añadir juego" para elegir uno a mano.',mods:'Mods',store:'Tienda de mods',mine:'Mis mods',load:'Cargar mods',create:'Crear mod',install:'Instalar',on:'Activar',off:'Desactivar',share:'Exportar',remove:'Borrar',loadp:'Elige uno o varios archivos .ufmod. Los mods solo cambian colores, imágenes y enlaces: no ejecutan programas. Los enlaces se abren en tu navegador, así que carga mods de gente de confianza.',pick:'Elegir archivos .ufmod',bad:'Ese archivo no es un mod válido: ',loaded:'Mod instalado',waiting:'Aparecerá en Inicio cuando detectemos: ',open:'Abrir ',none:'Todavía no tienes mods.',all:'Ya tienes instalados todos los mods de la tienda.',name:'Nombre',upd:'Hay una versión nueva de UnaxForge',updq:'Tienes la {a} y ya está la {b}. ¿Quieres actualizar?',updyes:'Sí, actualizar',updno:'Más tarde',updwait:'Descargando... la app se reiniciará sola.',updfail:'No se pudo actualizar. Inténtalo más tarde.',colors:'Cambiar colores e imágenes',ptitle:'Título de recomendaciones (opcional)',pgame:'Mostrar solo si tienes el juego',plinks:'Enlaces, uno por línea: Nombre | https://...',badlink:'Revisa los enlaces: Nombre | https://...',author:'Autor',accent:'Color principal',accent2:'Color secundario',bg:'Fondo',panel:'Paneles',square:'Esquinas rectas',heroimg:'Imagen del banner',backimg:'Imagen de fondo',big:'La imagen no puede pasar de 2,5 MB',soon:'Próximamente',soonp:'Esta sección llegará en una próxima versión.',opening:'Abriendo ',fail:'No se pudo abrir ',fav:'Favorito',hide:'Ocultar',busy:'Buscando juegos...',err:'Algo ha fallado. Cierra y vuelve a abrir UnaxForge.'},
+en:{home:'Home',library:'Library',ai:'AI',shop:'Shop',search:'Search your games...',welcome:'Welcome to',sub:'All your games. One place.',explore:'▶ Explore Games',recent:'★ Your games',more:'See all →',add:'+ Add game',scan:'↻ Scan again',count:'Games in library',free:'Free space',favs:'Favorites',empty:'No games to show. Use "+ Add game" to pick one yourself.',mods:'Mods',store:'Mod store',mine:'My mods',load:'Load mods',create:'Create mod',install:'Install',on:'Enable',off:'Disable',share:'Export',remove:'Delete',loadp:'Pick one or more .ufmod files. Mods only change colours, images and links: they never run programs. Links open in your browser, so load mods from people you trust.',pick:'Choose .ufmod files',bad:'Not a valid mod: ',loaded:'Mod installed',waiting:'Shows on Home once we detect: ',open:'Open ',none:'You have no mods yet.',all:'You already installed every mod in the store.',name:'Name',upd:'A new UnaxForge version is out',updq:'You have {a} and {b} is available. Update now?',updyes:'Yes, update',updno:'Later',updwait:'Downloading... the app will restart by itself.',updfail:'Update failed. Try again later.',colors:'Change colours and images',ptitle:'Recommendations title (optional)',pgame:'Only show if you have the game',plinks:'Links, one per line: Name | https://...',badlink:'Check the links: Name | https://...',author:'Author',accent:'Main colour',accent2:'Second colour',bg:'Background',panel:'Panels',square:'Square corners',heroimg:'Banner image',backimg:'Background image',big:'Images must be under 2.5 MB',soon:'Coming soon',soonp:'This section will arrive in a future version.',opening:'Opening ',fail:'Could not open ',fav:'Favorite',hide:'Hide',busy:'Looking for games...',err:'Something failed. Close and reopen UnaxForge.'}}[navigator.language.startsWith('es')?'es':'en'];
+const token=new URLSearchParams(location.search).get('t'),$=s=>document.querySelector(s);
+let S={games:[],fav:{},played:{},free:0,mods:[]},view='home',tab='store',timer;
+const url=(a,id)=>`/api/${a}?t=${token}`+(id?`&id=${id}`:'');
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(timer);timer=setTimeout(()=>t.style.display='none',3500)}
+async function api(a,id,fail){
+ try{const r=await fetch(url(a,id),{method:a==='games'?'GET':'POST'});if(!r.ok)throw 0;S=await r.json();render();return true}
+ catch(e){toast(fail||T.err);return false}
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function card(g){
+ const c=el('div','card');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',g.name);
+ const hue=[...g.name].reduce((a,x)=>a+x.charCodeAt(0),0)%100+190;
+ c.style.background=`linear-gradient(160deg,hsl(${hue} 65% 30%),#0a0c18)`;
+ c.append(el('div','letter',g.name[0].toUpperCase()));
+ if(g.art){const i=el('img');i.src=url('cover',g.id);i.alt='';i.onerror=()=>i.remove();c.append(i)}
+ const n=el('div','name',g.name);n.append(el('small','',g.source));c.append(n);
+ if(S.fav[g.id])c.append(el('span','star','★'));
+ const tools=el('div','tools');
+ for(const [a,icon] of [['fav','★'],['hide','✕']]){const b=el('button','',icon);b.title=T[a];b.onclick=e=>{e.stopPropagation();api(a,g.id)};tools.append(b)}
+ c.append(tools);
+ const go=async()=>{toast(T.opening+g.name+'...');await api('launch',g.id,T.fail+g.name)};
+ c.onclick=go;c.onkeydown=e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}};
+ return c;
+}
+function header(title,...actions){const h=el('div','head');h.append(el('h3','',title));const d=el('div');for(const [label,fn] of actions){const b=el('button','',label);b.style.marginLeft='18px';b.onclick=fn;d.append(b)}h.append(d);return h}
+function grid(list){if(!list.length)return el('p','empty',T.empty);const g=el('div','grid');list.forEach(x=>g.append(card(x)));return g}
+function go(v){view=v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render()}
+async function scan(){toast(T.busy);await api('scan')}
+// --- mods ---
+function applyTheme(){
+ const m=S.mods.find(x=>x.enabled&&x.theme),t=m?m.theme:{},st=document.documentElement.style;
+ const set=(k,v)=>v?st.setProperty(k,v):st.removeProperty(k);
+ set('--cyan',t.accent);set('--blue',t.accent);set('--violet',t.accent2);set('--bg',t.background);set('--panel',t.panel);
+ set('--radius',t.square?'2px':'');set('--hero',t.heroImage?`url("${t.heroImage}")`:'');
+ $('main').style.backgroundImage=t.backImage?`linear-gradient(#000a,#000c),url("${t.backImage}")`:'';
+}
+function button(label,fn,cls){const b=el('button','btn'+(cls?' '+cls:''),label);b.type='button';b.onclick=fn;return b}
+const hasGame=n=>S.games.find(g=>g.name.toLowerCase().includes(n.toLowerCase()));
+function modPanels(root){
+ for(const m of S.mods.filter(x=>x.enabled))(m.panels||[]).forEach((p,pi)=>{
+  if(p.whenGame&&!hasGame(p.whenGame))return;
+  const app=p.app&&hasGame(p.app);
+  root.append(header(p.title,...(app?[[T.open+app.name,()=>api('launch',app.id,T.fail+app.name)]]:[])));
+  const list=el('div','list');
+  (p.links||[]).forEach((l,n)=>{const b=el('button','box');b.append(el('b','',l.label),el('p','',l.description||''),el('small','',new URL(l.url).hostname+' ↗'));b.onclick=()=>api('link',`${m.id}&p=${pi}&n=${n}`);list.append(b)});
+  root.append(list);
+ });
+}
+function modCard(m){
+ const c=el('div','box');
+ if(m.theme){const s=el('div','swatch');s.style.background=`linear-gradient(90deg,${m.theme.accent2||'#a02cff'},${m.theme.accent||'#22d3ee'})`;c.append(s)}
+ c.append(el('b','',m.name),el('small','',m.author||''),el('p','',m.description||''));
+ const waiting=(m.panels||[]).find(p=>p.whenGame&&!hasGame(p.whenGame));
+ if(m.enabled&&waiting)c.append(el('small','',T.waiting+waiting.whenGame));
+ const row=el('div','row');
+ if(!m.installed)row.append(button(T.install,()=>api('modInstall',m.id),'main'));
+ else row.append(button(m.enabled?T.off:T.on,()=>api('modToggle',m.id),m.enabled?'':'main'),button(T.share,()=>{const a=el('a');a.href=url('modExport',m.id);a.download=m.id+'.ufmod';a.click()}),button(T.remove,()=>api('modRemove',m.id)));
+ c.append(row);return c;
+}
+async function sendMod(body,label){
+ try{const r=await fetch(url('modLoad'),{method:'POST',body});if(!r.ok)throw 0;S=await r.json();toast(T.loaded);return true}
+ catch(e){toast(T.bad+label);return false}
+}
+const readImage=f=>new Promise((ok,no)=>{if(!f)return ok('');if(f.size>2.5*2**20)return no();const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+function creator(){
+ const f=el('form'),input={};
+ const field=(key,type,value)=>{const l=el('label','',T[key]),i=el('input');i.type=type;if(value)i.value=value;if(type==='file')i.accept='image/png,image/jpeg,image/webp,image/gif';input[key]=i;l.append(i);f.append(l)};
+ field('name','text');field('author','text');field('colors','checkbox');input.colors.checked=true;field('accent','color','#22d3ee');field('accent2','color','#a02cff');field('bg','color','#05060d');field('panel','color','#0d1020');
+ field('square','checkbox');field('heroimg','file');field('backimg','file');
+ field('ptitle','text');field('pgame','text');
+ const area=el('textarea');area.rows=4;area.placeholder=T.plinks;area.setAttribute('aria-label',T.plinks);f.append(el('span','note',T.plinks),area);
+ input.name.required=true;input.name.maxLength=40;
+ const b=el('button','btn main',T.create);f.append(b);
+ f.onsubmit=async e=>{
+  e.preventDefault();
+  let hero,back;
+  try{hero=await readImage(input.heroimg.files[0]);back=await readImage(input.backimg.files[0])}catch(x){toast(T.big);return}
+  const name=input.name.value.trim();if(!name)return;
+  const slug=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,30);
+  const links=[];
+  for(const line of area.value.split('\n').map(x=>x.trim()).filter(Boolean)){
+   const cut=line.lastIndexOf('|'),u=line.slice(cut+1).trim();
+   if(!u.startsWith('https://')){toast(T.badlink);return}
+   links.push({label:line.slice(0,Math.max(cut,0)).trim()||u,url:u});
+  }
+  const mod={id:`mio-${slug}-${Date.now().toString(36).slice(-5)}`.replace(/-+/g,'-').slice(0,40),name,author:input.author.value.trim(),
+   theme:{accent:input.accent.value,accent2:input.accent2.value,background:input.bg.value,panel:input.panel.value,square:input.square.checked,heroImage:hero,backImage:back}};
+  if(!input.colors.checked)delete mod.theme;
+  if(links.length)mod.panels=[{title:input.ptitle.value.trim()||name,whenGame:input.pgame.value.trim(),links}];
+  if(await sendMod(JSON.stringify(mod),name)){tab='mine';render()}
+ };
+ return f;
+}
+function shop(root){
+ const tabs=el('div','tabs');
+ for(const k of ['store','mine','load','create']){const b=el('button',k===tab?'on':'',T[k]);b.onclick=()=>{tab=k;render()};tabs.append(b)}
+ root.append(tabs);
+ if(tab==='create'){root.append(creator());return}
+ if(tab==='load'){
+  const input=el('input');input.type='file';input.accept='.ufmod,.json';input.multiple=true;input.hidden=true;
+  input.onchange=async()=>{let ok=0;for(const f of input.files)if(await sendMod(await f.text(),f.name))ok++;if(ok){tab='mine';render()}};
+  const note=el('p','note',T.loadp);note.style.marginBottom='16px';
+  root.append(note,button(T.pick,()=>input.click(),'main'),input);return}
+ const mods=S.mods.filter(m=>m.installed===(tab==='mine'));
+ if(!mods.length){root.append(el('p','empty',tab==='mine'?T.none:T.all));return}
+ const list=el('div','list');mods.forEach(m=>list.append(modCard(m)));root.append(list);
+}
+function render(){
+ applyTheme();
+ const root=$('#view');root.replaceChildren();
+ const q=$('#search').value.trim().toLowerCase();
+ const sorted=[...S.games].sort((a,b)=>(!!S.fav[b.id]-!!S.fav[a.id])||((S.played[b.id]||0)-(S.played[a.id]||0)));
+ const actions=[[T.add,()=>api('add')],[T.scan,scan]];
+ if(q||view==='library'){root.append(header(T.library,...actions),grid(sorted.filter(g=>g.name.toLowerCase().includes(q))));return}
+ if(view==='shop'){shop(root);return}
+ if(view!=='home'){const s=el('div','soon');s.append(el('h2','',T[view]+' · '+T.soon),el('p','',T.soonp));root.append(s);return}
+ const hero=el('section','hero'),h1=el('h1','','Unax');h1.append(el('span','grad','Forge'));
+ const b=el('button','pill',T.explore);b.onclick=()=>go('library');
+ hero.append(el('h2','',T.welcome),h1,el('h2','',T.sub),b);
+ root.append(hero,header(T.recent,[T.add,()=>api('add')],[T.more,()=>go('library')]),grid(sorted.slice(0,6)));
+ modPanels(root);
+ const stats=el('div','stats');
+ for(const [v,l] of [[S.games.length,T.count],[Math.round(S.free/2**30)+' GB',T.free],[S.games.filter(g=>S.fav[g.id]).length,T.favs]]){const s=el('div','stat');s.append(el('b','',v),el('span','',l));stats.append(s)}
+ root.append(header(''),stats);
+}
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{$('#search').value='';go(b.dataset.v)});
+$('#search').placeholder=T.search;$('#search').oninput=render;
+new EventSource(url('alive'));
+api('games');
+// asked on every start while an older version is running
+async function checkUpdate(){
+ let u;try{u=await (await fetch(url('update'))).json()}catch(e){return}
+ $('#version').textContent='v'+u.current;
+ if(!u.latest)return;
+ const d=el('dialog'),text=el('p','',T.updq.replace('{a}',u.current).replace('{b}',u.latest.version)),row=el('div','row');
+ const no=button(T.updno,()=>d.close()),yes=button(T.updyes,async()=>{
+  yes.disabled=no.disabled=true;text.textContent=T.updwait;
+  try{const r=await fetch(url('doUpdate'),{method:'POST'});if(!r.ok)throw 0}
+  catch(e){text.textContent=T.updfail;no.disabled=false}
+ },'main');
+ row.append(no,yes);d.append(el('h3','',T.upd),text,row);d.onclose=()=>d.remove();document.body.append(d);d.showModal();
+}
+checkUpdate();
+</script></body></html>
+

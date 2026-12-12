@@ -1,0 +1,13 @@
+{
+ "id": "tema-rosa",
+ "name": "Tema Sakura",
+ "author": "UnaxForge",
+ "description": "Rosa y lila.",
+ "theme": {
+  "accent": "#ff7ac8",
+  "accent2": "#9b6bff",
+  "background": "#0e0712",
+  "panel": "#1b1022",
+  "square": false
+ }
+}

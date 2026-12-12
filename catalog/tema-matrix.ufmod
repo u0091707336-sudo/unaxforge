@@ -1,0 +1,13 @@
+{
+ "id": "tema-matrix",
+ "name": "Tema Matrix",
+ "author": "UnaxForge",
+ "description": "Verde terminal, esquinas rectas.",
+ "theme": {
+  "accent": "#39ff88",
+  "accent2": "#0fae6a",
+  "background": "#020804",
+  "panel": "#08150d",
+  "square": true
+ }
+}

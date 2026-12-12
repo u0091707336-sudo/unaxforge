@@ -1,0 +1,13 @@
+{
+ "id": "tema-lava",
+ "name": "Tema Lava",
+ "author": "UnaxForge",
+ "description": "Naranja y rojo.",
+ "theme": {
+  "accent": "#ff8a1e",
+  "accent2": "#ff2d55",
+  "background": "#0d0605",
+  "panel": "#1d100d",
+  "square": false
+ }
+}
