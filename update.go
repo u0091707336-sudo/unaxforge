@@ -17,7 +17,7 @@ import (
 )
 
 var (
-	version    = "1.4"
+	version    = "1.4.1"
 	updateRepo = "u0091707336-sudo/unaxforge"
 	apiBase    = "https://api.github.com"
 	assetBase  = "https://github.com/"

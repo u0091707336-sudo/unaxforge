@@ -16,10 +16,10 @@ Se necesita Go 1.21 o posterior. Desde la carpeta del proyecto:
 $env:CGO_ENABLED = '0'
 $env:GOOS = 'windows'
 $env:GOARCH = 'amd64'
-go build -trimpath -ldflags "-H windowsgui -X main.version=1.4 -X main.updateRepo=u0091707336-sudo/unaxforge" -o UnaxForge.exe .
+go build -trimpath -ldflags "-H windowsgui -X main.version=1.4.1 -X main.updateRepo=u0091707336-sudo/unaxforge" -o UnaxForge.exe .
 ```
 
-Al crear y enviar una rama `release/v1.4` a GitHub, una acción compila y publica automáticamente la versión para Windows. El actualizador busca `UnaxForge.exe` en la última publicación del repositorio.
+Al crear y enviar una rama `release/v1.4.1` a GitHub, una acción compila y publica automáticamente la versión para Windows. El actualizador busca `UnaxForge.exe` en la última publicación del repositorio.
 
 ## Desarrollo
 
